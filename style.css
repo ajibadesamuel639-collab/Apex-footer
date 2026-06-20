@@ -1,0 +1,285 @@
+/* ==========================================
+   Apex Footer Design System & Stylesheet
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Phudu:wght@400;700;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-dark:      #141414;
+  --bg-dark-hero: #0e0e0e;
+  --color-white:  #ffffff;
+  --color-muted:  #8c8c8c;
+  --color-border:    rgba(255,255,255,0.10);
+  --color-separator: rgba(255,255,255,0.12);
+  --font-display: 'Phudu', cursive, sans-serif;
+  --font-sans:    'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --tag-green:  #3fb07c;
+  --tag-yellow: #e1ff6b;
+  --tag-orange: #f3623f;
+  --tag-blue:   #5190f5;
+  --tag-pink:   #f6bde4;
+  --tag-cream:  #faf7e8;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-dark-hero);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ==========================================
+   FOOTER SHELL
+   ========================================== */
+.apex-footer {
+  background-color: var(--bg-dark);
+  padding: 6rem 3rem 2rem;
+  border-top: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+   HEADER — H1 with hand icon BESIDE it
+   ========================================== */
+.footer-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;                    /* lines sit tight, same line-height rhythm */
+}
+
+/* Row 1: first line of heading + hand icon as siblings */
+.header-row-1 {
+  display: flex;
+  align-items: center;       /* vertically centre the icon with the text */
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+/* Both heading lines share the same type treatment */
+.footer-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* The second line sits directly below — no extra gap */
+.footer-h1-line2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+/* ── Peace hand wrapper (sibling to the h1) ── */
+.hand-icon-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.hand-icon {
+  width: clamp(62px, 8vw, 88px);
+  height: clamp(62px, 8vw, 88px);
+  color: var(--color-white);
+  transform-origin: bottom center;
+}
+
+/* Wiggle on hover */
+.header-row-1:hover .hand-icon {
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  20%     { transform: rotate(-8deg) scale(1.05); }
+  40%     { transform: rotate(10deg) scale(1.05); }
+  60%     { transform: rotate(-6deg) scale(1.05); }
+  80%     { transform: rotate(8deg)  scale(1.05); }
+}
+
+
+/* ==========================================
+   SEPARATORS & NAV COLUMNS
+   ========================================== */
+.footer-separator {
+  border: none;
+  border-top: 1px dashed var(--color-separator);
+  margin: 3.5rem 0;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+.footer-brand { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.footer-logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none; color: var(--color-white);
+  transition: opacity 0.2s ease;
+}
+.footer-logo:hover { opacity: 0.9; }
+
+.logo-text { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+.logo-tm   { font-size: 0.65rem; vertical-align: super; font-weight: 500; opacity: 0.7; }
+
+.footer-slogan { font-size: 0.95rem; color: var(--color-muted); line-height: 1.5; max-width: 280px; }
+
+.footer-col { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.footer-col-title {
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--color-white); letter-spacing: 0.02em; margin-bottom: 0.4rem;
+}
+
+.footer-links-list { display: flex; flex-direction: column; gap: 0.75rem; list-style: none; }
+
+.footer-link {
+  font-size: 0.95rem; color: var(--color-muted);
+  text-decoration: none; display: inline-block;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.footer-link:hover { color: var(--color-white); transform: translateX(4px); }
+
+
+/* ==========================================
+   CLOUD BUBBLE TAGS
+   ========================================== */
+.tags-section {
+  position: relative;
+  width: 100%;
+  height: 300px;          /* slightly taller to accommodate larger tags */
+  margin-top: 1.5rem;
+  overflow: visible;
+}
+
+/* ── Outer wrapper (handles position + pour animation) ── */
+.tag {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tag:active { cursor: grabbing; }
+
+/* ── Inner div (handles rotation + hover scale/lift) ── */
+.tag-inner {
+  display: inline-block;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275),
+              filter    0.3s  ease;
+}
+.tag:hover .tag-inner {
+  transform: rotate(var(--rot, 0deg)) scale(1.1) translateY(-8px);
+  filter: drop-shadow(0 10px 24px var(--shadow-color));
+}
+
+/* ── Fill colours ── */
+.tag-green  path { fill: var(--tag-green); }
+.tag-yellow path { fill: var(--tag-yellow); }
+.tag-orange path { fill: var(--tag-orange); }
+.tag-blue   path { fill: var(--tag-blue); }
+.tag-pink   path { fill: var(--tag-pink); }
+.tag-cream  path { fill: var(--tag-cream); }
+
+/* ── Glow shadow per colour ── */
+.tag-green  { --shadow-color: rgba( 63,176,124,0.50); }
+.tag-yellow { --shadow-color: rgba(225,255,107,0.50); }
+.tag-orange { --shadow-color: rgba(243, 98, 63,0.50); }
+.tag-blue   { --shadow-color: rgba( 81,144,245,0.50); }
+.tag-pink   { --shadow-color: rgba(246,189,228,0.50); }
+.tag-cream  { --shadow-color: rgba(250,247,232,0.40); }
+
+/* ── Strikethrough — all tags, removed on hover ── */
+.tag text { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.tag:hover text { text-decoration: none; }
+
+/* ── Desktop scatter positions ── */
+.tag-marketing    { --rot: -7deg;  bottom: 15px;  left:  1%; z-index: 2; }
+.tag-strategy     { --rot:  0deg;  bottom: 130px; left:  7%; z-index: 5; }
+.tag-branding     { --rot:-12deg;  bottom: 25px;  left: 15%; z-index: 1; }
+.tag-sales        { --rot: 24deg;  bottom: 145px; left: 22%; z-index: 6; }
+.tag-website-dev  { --rot:-15deg;  bottom: 30px;  left: 27%; z-index: 3; }
+.tag-framer-dev   { --rot: -8deg;  bottom: 5px;   left: 39%; z-index: 1; }
+.tag-webflow      { --rot: 18deg;  bottom: 105px; left: 45%; z-index: 5; }
+.tag-newsletter   { --rot:-15deg;  bottom: 15px;  left: 53%; z-index: 3; }
+.tag-uiux-design  { --rot: 12deg;  bottom: 140px; left: 60%; z-index: 6; }
+.tag-portfolio    { --rot:-72deg;  bottom: 50px;  left: 65%; z-index: 4; }
+.tag-ai-designs   { --rot: 15deg;  bottom: 30px;  left: 75%; z-index: 5; }
+.tag-illustration { --rot: 22deg;  bottom: 145px; left: 79%; z-index: 6; }
+.tag-advertisement{ --rot: -8deg;  bottom: 25px;  left: 85%; z-index: 3; }
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 991px) {
+  .apex-footer { padding: 5rem 2rem 2rem; }
+
+  .footer-columns { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+
+  .tags-section {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    align-items: center; gap: 10px 14px;
+    height: auto; overflow: visible; padding: 1rem 0; margin-top: 1rem;
+  }
+
+  .tag {
+    position: relative !important;
+    bottom: auto !important; left: auto !important;
+    top: auto !important;  right: auto !important;
+  }
+
+  .tag-inner { transform: rotate(var(--rot-m, 0deg)); }
+  .tag:hover .tag-inner { transform: rotate(var(--rot-m, 0deg)) scale(1.08) translateY(-4px); }
+
+  .tag-marketing    { --rot-m: -3deg; }
+  .tag-strategy     { --rot-m:  2deg; }
+  .tag-branding     { --rot-m: -4deg; }
+  .tag-sales        { --rot-m:  5deg; }
+  .tag-website-dev  { --rot-m: -5deg; }
+  .tag-framer-dev   { --rot-m:  3deg; }
+  .tag-webflow      { --rot-m: -2deg; }
+  .tag-newsletter   { --rot-m:  4deg; }
+  .tag-uiux-design  { --rot-m:  3deg; }
+  .tag-portfolio    { --rot-m: -6deg; }
+  .tag-ai-designs   { --rot-m:  2deg; }
+  .tag-illustration { --rot-m: -3deg; }
+  .tag-advertisement{ --rot-m:  4deg; }
+}
+
+@media (max-width: 580px) {
+  .apex-footer { padding: 4rem 1.5rem 2rem; }
+
+  .header-row-1 { gap: 1rem; }
+
+  .footer-h1,
+  .footer-h1-line2 { font-size: 1.8rem; }
+
+  .hand-icon { width: 54px; height: 54px; }
+
+  .tags-section { gap: 8px 10px; }
+}
